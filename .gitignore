@@ -1,0 +1,11 @@
+.anchor
+.DS_Store
+target
+**/*.rs.bk
+node_modules
+test-ledger
+.surfpool
+.env
+.env.*
+# Throwaway dev keys and the program's address keypair. Never commit them.
+.keys/

@@ -1,0 +1,31 @@
+[package]
+name = "bagworkers-pay"
+version = "0.1.0"
+description = "Bagworkers service payments: every $BGW paid is burned"
+edition = "2021"
+# The SBF compiler in platform-tools v1.57, which anchor 1.2.2 builds with, is
+# rustc 1.95. The workspace resolver keeps dependencies to versions it builds.
+rust-version = "1.95"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "bagworkers_pay"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+# Pinned to the anchor-cli version that builds and verifies the program.
+anchor-lang = "=1.2.2"
+anchor-spl = { version = "=1.2.2", default-features = false, features = ["solana-v3", "token", "token_2022"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
